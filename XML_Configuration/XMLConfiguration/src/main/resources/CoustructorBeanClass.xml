@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean
+            id="paymentService"
+            class="in.samarth.PaymentService"
+            name="paymentServiceBean"
+    >
+        <constructor-arg  name = "type" value  = "UPI" />
+        <constructor-arg name = "noOfCount" value= "3" />
+    </bean>
+
+    <!-- * a bean can have more than 1 name
+         * Two bean can not have same ID.
+       -->
+    <bean
+            id="orderService"
+            class="in.samarth.OrderService"
+    >
+        <constructor-arg  ref  = "paymentService" />
+    </bean>
+    <!--    <bean-->
+    <!--            id = "orderService2"-->
+    <!--            class = "in.samarth.OrderService"-->
+    <!--            name = "orderServiceBean2"-->
+    <!--    />-->
+
+
+
+</beans>

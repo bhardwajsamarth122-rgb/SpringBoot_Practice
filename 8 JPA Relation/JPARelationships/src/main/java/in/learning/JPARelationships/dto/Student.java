@@ -1,0 +1,31 @@
+package in.learning.JPARelationships.dto;
+
+import in.learning.JPARelationships.model.Department;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "Student_Table")
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor
+public class Student {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(
+            name = "FullName",
+            nullable = false,
+            length = 100
+    )
+    private String name;
+    @ManyToOne
+    @JoinColumn(
+            name = "dept_id",
+            nullable = false
+    )
+    private Department department;
+}
